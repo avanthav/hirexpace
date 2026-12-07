@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+:root{--teal:#0F9F8F;--teal-d:#007F71;--teal-50:#EDFDFA;--teal-100:#D5F9F2;--mint:#5EEAD4;--navy:#111827;--navy-8:#1E283E;--navy-50:#F4F7FC;--gray:#6B7280;--g50:#F7F8F9;--g100:#F1F2F4;--line:#E5E7EB;--line2:#D9DCE1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;background:var(--g50);color:var(--navy);font-family:Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* hero */
+.hero{background:var(--navy);color:#fff;padding:0 64px 0}
+nav{height:84px;display:flex;align-items:center;border-bottom:1px solid var(--navy-8)}
+nav img{height:30px}
+.links{display:flex;gap:6px;margin-left:56px}
+.links a{color:#AEB4BF;font-size:15px;padding:8px 14px;border-radius:8px;text-decoration:none}
+.links a.on{color:#fff;background:var(--navy-8)}
+.right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.ghost{color:#fff;font-size:15px;font-weight:500;padding:10px 18px;border:1px solid #374151;border-radius:999px}
+.cta{background:var(--teal);color:var(--navy);font-size:15px;font-weight:500;padding:11px 20px;border-radius:999px}
+.post{color:#AEB4BF;font-size:15px;margin-right:8px;display:flex;gap:8px;align-items:center}
+.hgrid{display:grid;grid-template-columns:1fr 420px;gap:48px;padding:72px 0 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mint);border:1px solid #1F3A3E;background:#0E2226;padding:6px 12px;border-radius:999px}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--mint)}
+h1{font-size:64px;line-height:68px;font-weight:500;letter-spacing:-.035em;margin:22px 0 18px;max-width:720px}
+h1 span{color:var(--mint)}
+.sub{font-size:18px;line-height:28px;color:#AEB4BF;max-width:560px}
+.search{margin:56px 0 0;background:#fff;border-radius:16px;padding:8px;display:grid;grid-template-columns:1.6fr 1fr 1fr auto;align-items:center;color:var(--navy);position:relative;top:44px;box-shadow:0 12px 32px -12px rgba(17,24,39,.25)}
+.sf{display:flex;align-items:center;gap:12px;padding:10px 20px;border-right:1px solid var(--line)}
+.sf:nth-child(3){border-right:0}.sf .dd{margin-left:auto;width:16px;height:16px}.sf>div{flex:1}
+.sf svg{color:var(--gray);width:20px;height:20px}
+.sf small{display:block;font-size:12px;color:var(--gray);margin-bottom:3px}
+.sf b{font-weight:500;font-size:16px}
+.sf .ph{color:#9AA0AA;font-weight:400}
+.sbtn{background:var(--teal);color:var(--navy);height:56px;padding:0 32px;border-radius:12px;font-weight:500;font-size:16px;display:flex;align-items:center;gap:10px}
+.sbtn svg{width:20px;height:20px}
+.hcard{background:#182032;border:1px solid #243049;border-radius:16px;padding:22px;align-self:start;margin-top:8px}
+.hcard .t{font-size:13px;color:#AEB4BF;display:flex;justify-content:space-between}
+.app{background:#fff;color:var(--navy);border-radius:12px;padding:16px;margin-top:14px;display:flex;gap:14px;align-items:center}
+.mono{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:15px;flex:none}
+.app .n{font-size:15px;font-weight:500}.app .c{font-size:13px;color:var(--gray);margin-top:2px}
+.st{margin-left:auto;font-size:12px;font-weight:500;padding:5px 10px;border-radius:999px}
+.track{display:flex;align-items:center;gap:6px;margin-top:18px}
+.track span{flex:1;height:4px;border-radius:4px;background:#2D3A56}
+.track span.on{background:var(--mint)}
+.tl{display:flex;justify-content:space-between;font-size:12px;color:#8D94A0;margin-top:8px}
+.stats{display:flex;gap:40px;margin-top:22px;padding-top:20px;border-top:1px solid #243049}
+.stats b{display:block;font-size:24px;font-weight:500;letter-spacing:-.02em}
+.stats small{font-size:12px;color:#8D94A0}
+.wcard{background:#fff;color:var(--navy);border-radius:16px;padding:28px;position:relative;overflow:hidden;align-self:start}
+.wx{position:absolute;right:-28px;top:-24px;width:150px;height:150px;opacity:.07}
+.ai{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:#056A5E;background:var(--teal-50);border:1px solid var(--teal-100);padding:5px 10px;border-radius:999px;position:relative}
+.ai svg{width:14px;height:14px}
+.wcard h3{font-size:24px;line-height:30px;font-weight:500;letter-spacing:-.015em;margin:16px 0 0;position:relative;max-width:300px}
+.wcard p{font-size:14px;line-height:21px;color:#4C5463;position:relative}
+.mrow{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:20px}
+.ring{position:relative;width:64px;height:64px;flex:none}.ring svg{width:64px;height:64px;stroke:none}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:500;letter-spacing:-.02em}
+.mt{font-size:15px;font-weight:500}.mc{font-size:12px;color:var(--gray);margin-top:2px}
+.sk{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.sk span{font-size:11.5px;padding:3px 8px;border-radius:999px}
+.sk .y{background:var(--teal-50);color:#056A5E}.sk .n{background:var(--g100);color:var(--gray)}
+.wb{display:flex;align-items:center;gap:14px;margin-top:22px}.wb .cta{font-size:15px}.wb small{font-size:13px;color:var(--gray)}
+.hstats{display:flex;gap:48px;margin-top:36px}
+.hstats b{display:block;font-size:26px;font-weight:500;letter-spacing:-.02em}
+.hstats small{font-size:13px;color:#8D94A0}
+.live{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px rgba(15,159,143,.18)}
+.jl{margin-top:18px;border-top:1px solid var(--line)}
+.jr{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.mono.sm{width:36px;height:36px;border-radius:9px;font-size:13px}
+.jt{flex:1}.jt b{display:block;font-size:14.5px;font-weight:500}.jt span{font-size:12.5px;color:var(--gray)}
+.jr em{font-style:normal;font-size:12px;color:var(--gray);white-space:nowrap}
+.jr svg{width:16px;height:16px;color:#A3A8B0}
+.wb2{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:14.5px;font-weight:500;color:var(--teal-d)}
+.wb2 svg{width:16px;height:16px}
+.stackwrap{align-self:center;display:flex;justify-content:center;padding-top:8px}
+.stack{position:relative;width:420px;height:150px}
+.sc{position:absolute;left:0;right:0;top:0;height:104px;border-radius:22px;background:#F7F8F9;transform-origin:50% 0;transition:transform .7s cubic-bezier(.2,0,0,1),opacity .7s cubic-bezier(.2,0,0,1),background-color .7s;will-change:transform}
+.sci{display:flex;align-items:center;gap:16px;height:100%;padding:0 26px;transition:opacity .4s}
+.sc[data-d="0"]{transform:translateY(36px) scale(1);z-index:3;box-shadow:0 24px 48px -16px rgba(0,0,0,.45)}
+.sc[data-d="1"]{transform:translateY(18px) scale(.88);background:#C3C8CF;z-index:2}
+.sc[data-d="2"]{transform:translateY(0) scale(.76);background:#8D94A0;z-index:1}
+.sc[data-d="3"]{transform:translateY(-12px) scale(.66);background:#8D94A0;opacity:0;z-index:0}
+.sc[data-d="4"]{transform:translateY(64px) scale(.96);opacity:0;z-index:2;transition:transform .6s cubic-bezier(.4,0,1,1),opacity .3s linear}
+.sc:not([data-d="0"]):not([data-d="4"]) .sci{opacity:0}
+.lgm{width:52px;height:52px;border-radius:50%;background:var(--teal);color:var(--navy);font-size:17px}
+.sl{flex:1}.sl b,.sr b{display:block;font-size:18px;font-weight:500;letter-spacing:-.01em;color:var(--navy)}
+.sl span,.sr span{display:block;font-size:13px;color:var(--gray);margin-top:4px;letter-spacing:.02em}
+.sr{text-align:right}
+/* categories */
+.cats{padding:92px 64px 0;display:flex;gap:10px;align-items:center}
+.cats .l{font-size:14px;color:var(--gray);margin-right:6px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;display:flex;gap:8px;align-items:center}
+.chip em{font-style:normal;color:var(--gray);font-size:13px}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chip.on em{color:#AEB4BF}
+/* main */
+.main{display:grid;grid-template-columns:292px 1fr;gap:32px;padding:32px 64px 64px;align-items:start}
+.promo{background:var(--navy);color:#fff;border-radius:16px;padding:24px;position:relative;overflow:hidden}
+.promo h3{font-size:22px;line-height:28px;font-weight:500;letter-spacing:-.01em;position:relative}
+.promo p{font-size:14px;line-height:20px;color:#AEB4BF;margin:10px 0 20px;position:relative}
+.promo .x{position:absolute;right:-30px;top:-20px;width:150px;height:150px;opacity:.14}
+.promo .cta{display:inline-block;font-size:14px;padding:10px 18px;position:relative}
+.filters{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:16px}
+.fh{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.fh b{font-size:17px;font-weight:500}.fh a{font-size:13px;color:var(--teal-d);font-weight:500}
+.grp{padding:18px 0;border-bottom:1px solid var(--line)}
+.grp:last-child{border-bottom:0;padding-bottom:0}
+.alert{margin-top:auto;background:var(--teal-50);border-radius:12px;padding:16px}
+.ah{display:flex;justify-content:space-between;align-items:center}.ah b{font-size:14px;font-weight:500}
+.alert p{font-size:13px;line-height:19px;color:#4C5463;margin-top:6px}
+.tg{width:36px;height:22px;border-radius:11px;background:var(--teal);position:relative;display:inline-block;flex:none}.tg:after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:3px;left:17px}
+.gt{font-size:13px;color:var(--gray);margin-bottom:12px;display:flex;justify-content:space-between}
+.opt{display:flex;align-items:center;gap:10px;font-size:14px;padding:6px 0}
+.opt em{margin-left:auto;font-style:normal;font-size:12px;color:#9AA0AA}
+.cb{width:18px;height:18px;border:1.5px solid #A3A8B0;border-radius:5px;position:relative;flex:none}
+.cb.on{background:var(--navy);border-color:var(--navy)}
+.cb.on:after{content:"";position:absolute;left:5px;top:1.5px;width:4px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--g100);border-radius:10px;padding:4px;font-size:13px;text-align:center}
+.seg span{padding:8px 0;border-radius:7px;color:var(--gray)}
+.seg span.on{background:#fff;color:var(--navy);font-weight:500;box-shadow:0 1px 2px rgba(17,24,39,.08)}
+.range{position:relative;height:20px;margin:6px 4px 6px}
+.range .tr{position:absolute;top:9px;left:0;right:0;height:3px;background:var(--line);border-radius:3px}
+.range .fl{position:absolute;top:9px;left:22%;right:30%;height:3px;background:var(--teal)}
+.range i{position:absolute;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--teal)}
+.rv{display:flex;justify-content:space-between;font-size:13px}
+.rv span{border:1px solid var(--line);border-radius:8px;padding:7px 10px;width:46%}
+/* list header */
+.lh{display:flex;align-items:center;gap:12px}
+.lh h2{font-size:28px;font-weight:500;letter-spacing:-.02em}
+.count{font-size:13px;border:1px solid var(--line2);border-radius:999px;padding:3px 10px;background:#fff}
+.sort{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--gray)}
+.sort b{color:var(--navy);font-weight:500;display:flex;align-items:center;gap:6px}
+.vt{display:flex;border:1px solid var(--line);border-radius:10px;background:#fff;padding:3px;margin-left:8px}
+.vt span{width:34px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:7px;color:var(--gray)}
+.vt span.on{background:var(--g100);color:var(--navy)}
+.lhwrap{padding:40px 64px 0}.lhwrap .lh{padding-left:324px}.lhwrap .active{padding-left:324px}
+.active{display:flex;gap:8px;margin:16px 0 20px;align-items:center}
+.tag{font-size:13px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 12px;display:flex;align-items:center;gap:6px}
+.tag svg{width:14px;height:14px;color:var(--gray)}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px}
+.card.hover{border-color:var(--teal);box-shadow:0 8px 24px -12px rgba(15,159,143,.35)}
+.top{flex:1;border-radius:12px;padding:16px 16px 18px;min-height:206px;display:flex;flex-direction:column}
+.r1{display:flex;justify-content:space-between;align-items:center}
+.date{background:#fff;font-size:12px;font-weight:500;padding:6px 10px;border-radius:999px}
+.bm{width:32px;height:32px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.bm svg{width:16px;height:16px}
+.bm.on svg{fill:var(--navy)}
+.r2{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+.co{font-size:13px;color:#4C5463}
+.ti{font-size:21px;line-height:26px;font-weight:500;letter-spacing:-.015em;margin-top:4px}
+.who{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#4C5463;margin-top:14px}.who b{font-weight:500;color:var(--navy)}
+.av{width:24px;height:24px;border-radius:50%;background:#fff;border:1px solid rgba(17,24,39,.12);font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;color:var(--navy)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:16px}
+.tags span{font-size:12px;border:1px solid rgba(17,24,39,.16);border-radius:999px;padding:5px 10px}
+.bot{display:flex;align-items:center;padding:14px 10px 6px 10px}
+.sal{font-size:16px;font-weight:500}
+.sal small{color:var(--gray);font-weight:400;font-size:13px}
+.loc{font-size:13px;color:var(--gray);margin-top:3px}
+.det{margin-left:auto;background:var(--navy);color:#fff;font-size:14px;font-weight:500;padding:10px 18px;border-radius:999px}
+.match{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--teal-d);margin-top:10px}
+.pagwrap{padding:0 64px 0 388px}.pag{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:36px;font-size:14px}
+.band{margin:0 64px 64px;background:var(--navy);color:#fff;border-radius:20px;padding:48px;display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.eyebrow2{font-size:13px;color:var(--mint)}
+.band h3{font-size:36px;line-height:42px;font-weight:500;letter-spacing:-.025em;margin:10px 0 14px}
+.band p{font-size:16px;line-height:25px;color:#AEB4BF;max-width:520px}
+.bb{display:flex;gap:20px;align-items:center;margin-top:28px}.lnk{font-size:15px;font-weight:500;color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#4C5463}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.steps3 div{background:#182032;border:1px solid #243049;border-radius:14px;padding:20px}
+.steps3 b{width:32px;height:32px;border-radius:50%;background:var(--teal);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:500;font-size:14px}
+.steps3 span{display:block;font-size:16px;font-weight:500;margin:18px 0 6px}.steps3 small{font-size:13px;line-height:19px;color:#AEB4BF}
+.pag span{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;border:1px solid transparent}
+.pag span.on{background:var(--navy);color:#fff}
+.pag span.b{border-color:var(--line);background:#fff;width:auto;padding:0 16px;gap:6px}
+footer{border-top:1px solid var(--line);padding:28px 64px;display:flex;justify-content:space-between;font-size:13px;color:var(--gray);background:#fff}
+</style></head><body>
+
+<div class="hero">
+  <nav>
+    <img src="brand/hirexpace-logo-dark.png" alt="HireXpace">
+    <div class="links"><a class="on">Find jobs</a><a>Companies</a><a>For job seekers</a><a>Pricing</a></div>
+    <div class="right">
+      <span class="post"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>For recruiters</span>
+      <span class="ghost">Log in</span><span class="cta">Sign up free</span>
+    </div>
+  </nav>
+
+  <div class="hgrid">
+    <div>
+      <span class="eyebrow"><i></i>1,284 new jobs this week in Sri Lanka and remote</span>
+      <h1>Where job seekers and recruiters <span>meet.</span></h1>
+      <p class="sub">Search real jobs from real teams. Apply in minutes with your CV and always know where your application stands.</p>
+      <div class="hstats"><div><b>3,900+</b><small>open roles</small></div><div><b>620</b><small>companies hiring</small></div><div><b>4 days</b><small>average first reply</small></div></div>
+    </div>
+    <div class="stackwrap"><div class="stack" id="stk" aria-live="polite"><div class="sc" data-i="0"><div class="sci">
+          <div class="mono lgm">LG</div>
+          <div class="sl"><b>Senior UI Designer</b><span>Lotus Grid Software</span></div>
+          <div class="sr"><b style="color:#4C5463">Applied</b><span>28 Nov 2026</span></div></div></div><div class="sc" data-i="1"><div class="sci">
+          <div class="mono lgm">LG</div>
+          <div class="sl"><b>Senior UI Designer</b><span>Lotus Grid Software</span></div>
+          <div class="sr"><b style="color:#2D3A56">Screening</b><span>30 Nov 2026</span></div></div></div><div class="sc" data-i="2"><div class="sci">
+          <div class="mono lgm">LG</div>
+          <div class="sl"><b>Senior UI Designer</b><span>Lotus Grid Software</span></div>
+          <div class="sr"><b style="color:#056A5E">Shortlisted</b><span>2 Dec 2026</span></div></div></div><div class="sc" data-i="3"><div class="sci">
+          <div class="mono lgm">LG</div>
+          <div class="sl"><b>Senior UI Designer</b><span>Lotus Grid Software</span></div>
+          <div class="sr"><b style="color:#056A5E">Interview</b><span>9 Dec · 10:00 am</span></div></div></div><div class="sc" data-i="4"><div class="sci">
+          <div class="mono lgm">LG</div>
+          <div class="sl"><b>Senior UI Designer</b><span>Lotus Grid Software</span></div>
+          <div class="sr"><b style="color:#111827">Offer received</b><span>12 Dec 2026</span></div></div></div>
+    </div></div>
+  </div>
+  <div class="search">
+    <div class="sf"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><div><small>What</small><b>Product Designer</b></div></div>
+    <div class="sf"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><div><small>Where</small><b>Colombo</b></div></div>
+    <div class="sf"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><div><small>Job type</small><b class="ph">Any type</b></div></div>
+    <div class="sbtn"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Search jobs</div>
+  </div>
+</div>
+
+<div class="cats">
+  <span class="l">Popular:</span>
+  <span class="chip on">All jobs <em>3,912</em></span>
+  <span class="chip">Design <em>214</em></span>
+  <span class="chip">Engineering <em>1,086</em></span>
+  <span class="chip">Marketing <em>342</em></span>
+  <span class="chip">Finance <em>298</em></span>
+  <span class="chip">Customer support <em>411</em></span>
+  <span class="chip">Remote <em>760</em></span>
+</div>
+
+<div class="main">
+  <aside>
+    <div class="promo">
+      <svg class="x" viewBox="0 0 100 100" style="stroke:none"><path d="M10 5h22l18 28 18-28h22L61 50l29 45H68L50 67 32 95H10l29-45Z" fill="#5EEAD4"/></svg>
+      <h3>Hiring? Post your first job free.</h3>
+      <p>Screen CVs with AI and manage every candidate in one pipeline.</p>
+      <span class="cta">Post a job</span>
+    </div>
+    <div class="filters">
+      <div class="fh"><b>Filters</b><a>Clear all</a></div>
+      <div class="grp"><div class="gt">Work mode</div>
+        <div class="seg"><span>On-site</span><span class="on">Hybrid</span><span>Remote</span></div></div>
+      <div class="grp"><div class="gt">Job type</div>
+        <div class="opt"><i class="cb on"></i>Full-time<em>2,840</em></div>
+        <div class="opt"><i class="cb"></i>Part-time<em>412</em></div>
+        <div class="opt"><i class="cb on"></i>Contract<em>389</em></div>
+        <div class="opt"><i class="cb"></i>Internship<em>271</em></div></div>
+      <div class="grp"><div class="gt"><span>Salary (LKR / month)</span></div>
+        <div class="range"><span class="tr"></span><span class="fl"></span><i style="left:20%"></i><i style="left:68%"></i></div>
+        <div class="rv"><span>150,000</span><span>600,000</span></div></div>
+      <div class="grp"><div class="gt">Experience level</div>
+        <div class="opt"><i class="cb"></i>Entry level<em>612</em></div>
+        <div class="opt"><i class="cb on"></i>Mid level<em>1,204</em></div>
+        <div class="opt"><i class="cb on"></i>Senior<em>930</em></div>
+        <div class="opt"><i class="cb"></i>Lead / manager<em>318</em></div></div>
+      <div class="grp"><div class="gt">Date posted</div>
+        <div class="opt"><i class="cb"></i>Last 24 hours</div>
+        <div class="opt"><i class="cb on"></i>Last 7 days</div>
+        <div class="opt"><i class="cb"></i>Any time</div></div>
+    </div>
+  </aside>
+
+  <section>
+    <div class="lh"><h2>Recommended jobs</h2><span class="count">386</span>
+      <div class="sort">Sort by <b>Most recent <svg viewBox="0 0 24 24" style="width:16px;height:16px"><path d="m6 9 6 6 6-6"/></svg></b>
+        <div class="vt"><span class="on"><svg viewBox="0 0 24 24" style="width:16px;height:16px"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><span><svg viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span></div></div></div>
+    <div class="active">
+      <span class="tag">Product Designer <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+      <span class="tag">Colombo <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+      <span class="tag">Hybrid <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+      <span class="tag">Full-time, Contract <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+    </div>
+
+    <div class="grid">
+      <!-- 1 -->
+      <div class="card"><div class="top" style="background:var(--teal-50)">
+        <div class="r1"><span class="date">2 Dec 2026</span><span class="bm"><svg viewBox="0 0 24 24"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/></svg></span></div>
+        <div class="r2"><div><div class="co">Lotus Grid Software</div><div class="ti">Senior Product Designer</div></div><div class="mono" style="background:var(--teal);color:var(--navy)">LG</div></div>
+        <div class="tags"><span>Full-time</span><span>Senior</span><span>Hybrid</span><span>Figma</span></div></div>
+        <div class="bot"><div><div class="sal">LKR 420k–520k <small>/month</small></div><div class="loc">Colombo 03, Sri Lanka</div></div><span class="det">Details</span></div></div>
+      <!-- 2 -->
+      <div class="card hover"><div class="top" style="background:var(--g100)">
+        <div class="r1"><span class="date">1 Dec 2026</span><span class="bm on"><svg viewBox="0 0 24 24"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/></svg></span></div>
+        <div class="r2"><div><div class="co">Nimbus Analytics</div><div class="ti">Product Designer, Growth</div></div><div class="mono" style="background:var(--navy);color:#fff">NA</div></div>
+        <div class="tags"><span>Full-time</span><span>Mid level</span><span>Remote</span></div></div>
+        <div class="bot"><div><div class="sal">$2,800–3,600 <small>/month</small></div><div class="loc">Remote · GMT+5:30 ±3h</div></div><span class="det">Details</span></div></div>
+      <!-- 3 -->
+      <div class="card"><div class="top" style="background:var(--navy-50)">
+        <div class="r1"><span class="date">30 Nov 2026</span><span class="bm"><svg viewBox="0 0 24 24"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/></svg></span></div>
+        <div class="r2"><div><div class="co">Kelani Fintech</div><div class="ti">UX Designer, Mobile Banking</div></div><div class="mono" style="background:#fff;color:var(--navy);border:1px solid var(--line)">KF</div></div>
+        <div class="tags"><span>Contract · 6 mo</span><span>Mid level</span><span>Hybrid</span></div></div>
+        <div class="bot"><div><div class="sal">LKR 300k–380k <small>/month</small></div><div class="loc">Rajagiriya, Sri Lanka</div></div><span class="det">Details</span></div></div>
+      <!-- 4 -->
+      <div class="card"><div class="top" style="background:var(--g100)">
+        <div class="r1"><span class="date">29 Nov 2026</span><span class="bm"><svg viewBox="0 0 24 24"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/></svg></span></div>
+        <div class="r2"><div><div class="co">Serendib Travel Tech</div><div class="ti">UI Designer, Booking Platform</div></div><div class="mono" style="background:var(--mint);color:var(--navy)">ST</div></div>
+        <div class="tags"><span>Full-time</span><span>Mid level</span><span>On-site</span></div></div>
+        <div class="bot"><div><div class="sal">LKR 250k–320k <small>/month</small></div><div class="loc">Colombo 07, Sri Lanka</div></div><span class="det">Details</span></div></div>
+      <!-- 5 -->
+      <div class="card"><div class="top" style="background:var(--teal-50)">
+        <div class="r1"><span class="date">28 Nov 2026</span><span class="bm"><svg viewBox="0 0 24 24"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/></svg></span></div>
+        <div class="r2"><div><div class="co">Northwind Health</div><div class="ti">Lead Product Designer</div></div><div class="mono" style="background:var(--navy);color:var(--mint)">NH</div></div>
+        <div class="tags"><span>Full-time</span><span>Lead</span><span>Remote</span></div></div>
+        <div class="bot"><div><div class="sal">SGD 7,500–9,000 <small>/month</small></div><div class="loc">Remote · Singapore team</div></div><span class="det">Details</span></div></div>
+      <!-- 6 -->
+      <div class="card"><div class="top" style="background:var(--navy-50)">
+        <div class="r1"><span class="date">27 Nov 2026</span><span class="bm"><svg viewBox="0 0 24 24"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/></svg></span></div>
+        <div class="r2"><div><div class="co">Island Thread Apparel</div><div class="ti">E-commerce Designer</div></div><div class="mono" style="background:var(--teal-100);color:#056A5E">IT</div></div>
+        <div class="tags"><span>Part-time</span><span>Entry level</span><span>Hybrid</span></div></div>
+        <div class="bot"><div><div class="sal">LKR 150k–190k <small>/month</small></div><div class="loc">Kandy, Sri Lanka</div></div><span class="det">Details</span></div></div>
+      <div class="card"><div class="top" style="background:var(--g100)">
+        <div class="r1"><span class="date">26 Nov 2026</span><span class="bm"><svg viewBox="0 0 24 24"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/></svg></span></div>
+        <div class="r2"><div><div class="co">Pearl Bay Logistics</div><div class="ti">Product Designer, Fleet Tools</div></div><div class="mono" style="background:var(--navy);color:#fff">PB</div></div>
+        <div class="tags"><span>Full-time</span><span>Senior</span><span>On-site</span></div></div>
+        <div class="bot"><div><div class="sal">LKR 380k–460k <small>/month</small></div><div class="loc">Negombo, Sri Lanka</div></div><span class="det">Details</span></div></div><div class="card"><div class="top" style="background:var(--navy-50)">
+        <div class="r1"><span class="date">25 Nov 2026</span><span class="bm"><svg viewBox="0 0 24 24"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/></svg></span></div>
+        <div class="r2"><div><div class="co">Galle Fort Studio</div><div class="ti">Brand &amp; UI Designer</div></div><div class="mono" style="background:var(--teal);color:var(--navy)">GF</div></div>
+        <div class="tags"><span>Contract · 3 mo</span><span>Mid level</span><span>Remote</span></div></div>
+        <div class="bot"><div><div class="sal">LKR 200k–260k <small>/month</small></div><div class="loc">Galle, Sri Lanka</div></div><span class="det">Details</span></div></div><div class="card"><div class="top" style="background:var(--teal-50)">
+        <div class="r1"><span class="date">24 Nov 2026</span><span class="bm"><svg viewBox="0 0 24 24"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/></svg></span></div>
+        <div class="r2"><div><div class="co">Harbour &amp; Co.</div><div class="ti">Junior UI Designer</div></div><div class="mono" style="background:#fff;color:var(--navy);border:1px solid var(--line)">HC</div></div>
+        <div class="tags"><span>Full-time</span><span>Entry level</span><span>Hybrid</span></div></div>
+        <div class="bot"><div><div class="sal">LKR 120k–160k <small>/month</small></div><div class="loc">Colombo 02, Sri Lanka</div></div><span class="det">Details</span></div></div>
+    </div>
+
+    <div class="pag">
+      <span class="b"><svg viewBox="0 0 24 24" style="width:16px;height:16px"><path d="m15 18-6-6 6-6"/></svg>Previous</span>
+      <span class="on">1</span><span>2</span><span>3</span><span>…</span><span>65</span>
+      <span class="b">Next<svg viewBox="0 0 24 24" style="width:16px;height:16px"><path d="m9 18 6-6-6-6"/></svg></span>
+    </div>
+  </section>
+</div>
+
+<div class="band">
+  <div><span class="eyebrow2">For recruiters</span><h3>Hiring? Post your first job free.</h3><p>Stop chasing CVs across email and WhatsApp. Collect every application in one pipeline, let AI flag the best matches, and reply to every candidate.</p>
+    <div class="bb"><span class="cta">Post a job free</span><span class="lnk">See how it works</span></div></div>
+  <div class="steps3">
+    <div><b>1</b><span>Post a job</span><small>Ready in 5 minutes, shared on the HireXpace board.</small></div>
+    <div><b>2</b><span>Review with AI</span><small>Match scores and CV summaries. You make the call.</small></div>
+    <div><b>3</b><span>Hire and reply</span><small>Move people through stages. Everyone hears back.</small></div>
+  </div>
+</div>
+
+<footer><span>© 2026 HireXpace · Where job seekers and recruiters meet.</span><span>Jobs · Companies · Pricing · About · Contact · Privacy</span></footer>
+<script>{const cs=[...document.querySelectorAll('#stk .sc')],N=cs.length;let k=2;const set=()=>cs.forEach((c,i)=>c.dataset.d=((i-k)%N+N)%N);set();
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash==='#still';if(!still)setInterval(()=>{k=(k+1)%N;set()},2800);}</script></body></html>
