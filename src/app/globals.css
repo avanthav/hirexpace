@@ -1,26 +1,332 @@
+/* ==========================================================================
+   HireXpace — globals.css
+   Single source of truth for design tokens (Tailwind CSS v4, CSS-first).
+   - Every colour, font, size, radius, shadow, easing and breakpoint lives here.
+   - Components use ONLY Tailwind utilities generated from these tokens.
+   - No hex values, px values or arbitrary values inside components.
+   - Need a new value? Add a token here first, then use its utility.
+   ========================================================================== */
+
 @import "tailwindcss";
 
+/* Dark mode is opt-in via <html data-theme="dark">. Light is the default. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* --------------------------------------------------------------------------
+   1. Primitive tokens (raw scales). Tailwind defaults are cleared so only
+      brand-approved values exist: bg-purple-500 etc. will not compile.
+   -------------------------------------------------------------------------- */
+@theme {
+  /* Reset Tailwind defaults we replace */
+  --color-*: initial;
+  --breakpoint-*: initial;
+  --shadow-*: initial;
+  --radius-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+
+  /* Base */
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Teal — brand. 600 is the base brand colour. */
+  --color-teal-50: #edfdfa;
+  --color-teal-100: #d5f9f2;
+  --color-teal-200: #adf1e5;
+  --color-teal-300: #78e6d4;
+  --color-teal-400: #39d3bf;
+  --color-teal-500: #0bb9a6;
+  --color-teal-600: #0f9f8f;
+  --color-teal-700: #007f71;
+  --color-teal-800: #056a5e;
+  --color-teal-900: #075249;
+  --color-teal-950: #03332d;
+
+  /* Mint — the X in the dark logo. Highlights on navy only. */
+  --color-mint: #5eead4;
+
+  /* Navy — ink and dark surfaces. 900 is the base ink. */
+  --color-navy-50: #f4f7fc;
+  --color-navy-100: #e6ebf6;
+  --color-navy-200: #cad4e9;
+  --color-navy-300: #a3b1cf;
+  --color-navy-400: #7c8cae;
+  --color-navy-500: #58698c;
+  --color-navy-600: #404f70;
+  --color-navy-700: #2d3a56;
+  --color-navy-800: #1e283e;
+  --color-navy-850: #182032;
+  --color-navy-900: #111827;
+  --color-navy-950: #080d18;
+
+  /* Gray — neutrals (aligned with the logo's "Hire" gray #6B7280). */
+  --color-gray-50: #f7f8f9;
+  --color-gray-100: #f1f2f4;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d9dce1;
+  --color-gray-350: #aeb4bf;
+  --color-gray-400: #a3a8b0;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4c5463;
+  --color-gray-700: #384151;
+
+  /* Stack-card greys used behind the hero status stack */
+  --color-stack-1: #c3c8cf;
+  --color-stack-2: #8d94a0;
+
+  /* Muted status colours — only where a state must be shown */
+  --color-success-50: #effaf1;
+  --color-success-700: #225e33;
+  --color-warning-50: #fff5ea;
+  --color-warning-700: #704500;
+  --color-error-50: #fff4f3;
+  --color-error-600: #a13e3b;
+  --color-error-700: #852f2d;
+  --color-info-50: #f0f8ff;
+  --color-info-700: #21547b;
+
+  /* ------------------------------------------------------------------------
+     Breakpoints (mobile-first). Use sm: md: lg: xl: 2xl: in components.
+     ------------------------------------------------------------------------ */
+  --breakpoint-sm: 30rem;   /* 480px  large phones */
+  --breakpoint-md: 48rem;   /* 768px  tablets */
+  --breakpoint-lg: 64rem;   /* 1024px small laptops */
+  --breakpoint-xl: 80rem;   /* 1280px desktop */
+  --breakpoint-2xl: 90rem;  /* 1440px design width */
+
+  /* Layout widths -> max-w-page, max-w-prose-job, max-w-hero-copy */
+  --container-page: 90rem;        /* 1440 */
+  --container-mobile: 24.375rem;  /* 390 — content lock below md */
+  --container-hero-copy: 45rem;   /* 720 */
+  --container-hero-sub: 35rem;    /* 560 */
+  --container-band-copy: 32.5rem; /* 520 */
+  --container-hero-aside: 26.25rem; /* 420 — hero stack column */
+  --container-sidebar: 18.25rem;  /* 292 — filters column */
+
+  /* ------------------------------------------------------------------------
+     Typography (Roboto). Font family is wired to next/font in section 2.
+     text-* utilities carry size, line-height, letter-spacing and weight.
+     ------------------------------------------------------------------------ */
+  --text-display: 3rem;                    /* 48 hero headline (desktop) */
+  --text-display--line-height: 3.25rem;
+  --text-display--letter-spacing: -0.035em;
+  --text-display--font-weight: 500;
+
+  --text-display-sm: 2rem;               /* 32 hero headline (mobile) */
+  --text-display-sm--line-height: 2.375rem;
+  --text-display-sm--letter-spacing: -0.03em;
+  --text-display-sm--font-weight: 500;
+
+  --text-h1: 2.25rem;                      /* 36 band title */
+  --text-h1--line-height: 2.625rem;
+  --text-h1--letter-spacing: -0.025em;
+  --text-h1--font-weight: 500;
+
+  --text-h2: 1.75rem;                      /* 28 section title */
+  --text-h2--line-height: 2.25rem;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h2--font-weight: 500;
+
+  --text-h3: 1.375rem;                     /* 22 card title */
+  --text-h3--line-height: 1.75rem;
+  --text-h3--letter-spacing: -0.015em;
+  --text-h3--font-weight: 500;
+
+  --text-stat: 1.375rem;                   /* 22 hero stats */
+  --text-stat--line-height: 1.75rem;
+  --text-stat--letter-spacing: -0.02em;
+  --text-stat--font-weight: 500;
+
+  --text-lead: 1rem;                       /* 16 hero sub copy */
+  --text-lead--line-height: 1.5rem;
+
+  --text-body: 1rem;                       /* 16 */
+  --text-body--line-height: 1.5rem;
+
+  --text-body-sm: 0.9375rem;               /* 15 nav, buttons */
+  --text-body-sm--line-height: 1.375rem;
+
+  --text-label: 0.875rem;                  /* 14 filters, chips */
+  --text-label--line-height: 1.25rem;
+
+  --text-caption: 0.8125rem;               /* 13 meta, helper */
+  --text-caption--line-height: 1.125rem;
+
+  --text-micro: 0.75rem;                   /* 12 tags, dates, field labels */
+  --text-micro--line-height: 1rem;
+
+  /* ------------------------------------------------------------------------
+     Radius
+     ------------------------------------------------------------------------ */
+  --radius-sm: 0.3125rem;  /* 5  checkbox */
+  --radius-md: 0.5rem;     /* 8  nav item, inputs */
+  --radius-lg: 0.625rem;   /* 10 monogram, view toggle */
+  --radius-xl: 0.75rem;    /* 12 card inner panel, search button */
+  --radius-2xl: 1rem;      /* 16 filter panel, search bar, promo */
+  --radius-card: 1.125rem; /* 18 job card */
+  --radius-3xl: 1.25rem;   /* 20 recruiter band */
+  --radius-stack: 1.375rem;/* 22 hero stack card */
+
+  /* ------------------------------------------------------------------------
+     Shadows (used sparingly: overlays, search, the hero stack)
+     ------------------------------------------------------------------------ */
+  --shadow-xs: 0 1px 2px rgb(17 24 39 / 0.08);
+  --shadow-search: 0 8px 40px -8px rgb(17 24 39 / 0.1), 0 2px 8px rgb(17 24 39 / 0.04);
+  --shadow-card-hover: 0 8px 24px -12px rgb(15 159 143 / 0.35);
+  --shadow-stack: 0 24px 48px -16px rgb(0 0 0 / 0.45);
+  --shadow-overlay: 0 24px 48px -12px rgb(17 24 39 / 0.18);
+
+  /* ------------------------------------------------------------------------
+     Motion
+     ------------------------------------------------------------------------ */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* --------------------------------------------------------------------------
+   2. Semantic tokens. Components prefer these (bg-surface, text-fg-muted…).
+      They switch automatically for dark mode.
+   -------------------------------------------------------------------------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --canvas: var(--color-gray-50);
+  --surface: var(--color-white);
+  --subtle: var(--color-gray-100);
+  --line: var(--color-gray-200);
+  --line-strong: var(--color-gray-300);
+  --fg: var(--color-navy-900);
+  --fg-secondary: var(--color-gray-600);
+  --fg-muted: var(--color-gray-500);
+  --brand: var(--color-teal-600);
+  --link: var(--color-teal-700);
+  --primary: var(--color-teal-600);
+  --primary-hover: var(--color-teal-700);
+  --primary-fg: var(--color-navy-900);
+  --inverse: var(--color-navy-900);
+  --inverse-fg: var(--color-white);
+  --inverse-muted: var(--color-gray-350);
+  --inverse-raised: var(--color-navy-850);
+  --inverse-line: var(--color-navy-800);
+  --focus: var(--color-teal-600);
+}
+
+[data-theme="dark"] {
+  --canvas: var(--color-navy-900);
+  --surface: var(--color-navy-850);
+  --subtle: var(--color-navy-800);
+  --line: var(--color-navy-800);
+  --line-strong: var(--color-navy-700);
+  --fg: var(--color-gray-100);
+  --fg-secondary: var(--color-gray-300);
+  --fg-muted: var(--color-gray-400);
+  --link: var(--color-teal-400);
+  --primary: var(--color-teal-400);
+  --primary-hover: var(--color-teal-300);
+  --focus: var(--color-teal-400);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-roboto), system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-secondary: var(--fg-secondary);
+  --color-fg-muted: var(--fg-muted);
+  --color-brand: var(--brand);
+  --color-link: var(--link);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-fg: var(--primary-fg);
+  --color-inverse: var(--inverse);
+  --color-inverse-fg: var(--inverse-fg);
+  --color-inverse-muted: var(--inverse-muted);
+  --color-inverse-raised: var(--inverse-raised);
+  --color-inverse-line: var(--inverse-line);
+  --color-focus: var(--focus);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* --------------------------------------------------------------------------
+   3. Base layer — element defaults only. No component styles here.
+   -------------------------------------------------------------------------- */
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-body text-fg;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-focus;
+  }
+
+  ::selection {
+    @apply bg-teal-100 text-navy-900;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* --------------------------------------------------------------------------
+   4. Project utilities (reusable, token-based). Add sparingly.
+   -------------------------------------------------------------------------- */
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keeps sideways scrolling but hides the scrollbar track. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility page-gutter {
+  @apply px-4 sm:px-6 lg:px-10 2xl:px-16;
+}
+
+/* Invisible hit area of at least 44×44px, centred on the element.
+   The element must be positioned (components add `relative`).
+   Use as `max-lg:touch-target` so it only applies on touch-sized screens. */
+@utility touch-target {
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, --spacing(11));
+    height: max(100%, --spacing(11));
+    translate: -50% -50%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. Project variants (pseudo-elements Tailwind has no built-in variant for)
+   -------------------------------------------------------------------------- */
+/* Range input thumb: thumb:size-4.5, focus-visible:thumb:outline-2 … */
+@custom-variant thumb {
+  &::-webkit-slider-thumb {
+    @slot;
+  }
+  &::-moz-range-thumb {
+    @slot;
+  }
+}
+
+/* Range input track: range-track:bg-transparent … */
+@custom-variant range-track {
+  &::-webkit-slider-runnable-track {
+    @slot;
+  }
+  &::-moz-range-track {
+    @slot;
+  }
 }

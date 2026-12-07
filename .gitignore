@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Claude files (local only)
+.claude/
+CLAUDE.md
+AGENTS.md
+docs/PROMPT-*.md
